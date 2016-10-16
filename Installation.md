@@ -125,16 +125,65 @@ git submodule init
 git submodule update
 ```
 This will clone puppet modules required to run services into `/etc/puppetlabs/code` folder (along with a bunch of external ones, like `mysql` or `redis`).
-## 11. Configure the environment
+## 11. Configure the dev environment
 Now you have the modules, but Pupped doesn't know how to use them. [Roles / Profiles](https://puppet.com/presentations/designing-puppet-rolesprofiles-pattern) pattern is a modern way to separate puppet modules from configurating them.
 
-Create a module called `role`. To do so, create a folder `/etc/puppetlabs/code/environments/dev/modules/role` with such structure:
+Create a module called `role` using [this template archive](https://github.com/anthill-services/anthill/files/532180/environments.zip). Decompress it into folder `/etc/puppetlabs/code` so it would have such structure:
 ```
-/files
-    /keys
-/manifests
-    /init.pp
-/metadata.json
+/etc/puppetlabs/code/environments/dev/modules/role
+    /files
+        /keys
+    /manifests
+       /init.pp
+    /metadata.json
+```
+Then, pretty much all configuration is done in file `role/manifests/init.pp`. Please change the configurations as you want. For example, you might want to change domain names, directories and tune some services.
+## 12. Generate keys
+Anthill services use asymmetric cryptography to authenticate users. To do so, an encrypted private/public key pair should be generated. 
+
+In order to achieve that, please generate two complex passwords: A (`private_key_passphrase`) and B (`application_keys_passphrase`).
+
+Then edit the `modules/role/manifests/init.pp` file and change this section:
+```
+class { '::anthill::keys':
+  master_keys_location => 'role/keys',
+  private_key_passphrase => '<password A>',
+  application_keys_passphrase => '<password B>'
+}
+```
+Then generate actual keys:
+```
+cd /etc/puppetlabs/code/environments/dev/modules/role/files/keys
+openssl genrsa -des3 -out anthill.pem 512
 ```
 
+You will be asked for a passphrase, copy/paste the password A here. This passphrase is used to encrypt the private key, so it can't be used without passphrase once stolen. Then extract the public key:
+```
+openssl rsa -in anthill.pem -outform PEM -pubout -out anthill.pub
+```
+Using the same password.
+
+Please see [this page](https://github.com/anthill-services/anthill/wiki/Generating-keys#its-all-about-security) for more information about how it works.
+## 13. Fire the Puppet
+To install actual software, run the following command
+```
+/opt/puppetlabs/puppet/bin/puppet agent --test
+```
+If you have both Server and Agent set up, or this one:
+```
+cd /etc/puppetlabs/code/environments/dev/manifests
+/opt/puppetlabs/puppet/bin/puppet apply site.pp --environment dev
+```
+If you have Agent installation only.
+
+This will take a while (around 20 minutes), and if everything goes fine, you will have such things configured:
+* mysql-server 5.7 installed and configured 
+* created databases for each service along with database accounts
+* nginx installed and configured to reverse-proxy each service at a different location
+* nginx vhost record is created for each service
+* rabbitmq installed and configured
+* redis installed and configured
+* supervisor installed and configured
+* each service is registered in supervisor as a program that can be turned on or off
+## 14. Final configuration
 TO DO
