@@ -107,7 +107,7 @@ For example,
 ```
 mkdir /opt/example/dev/0.1
 cd /opt/example/dev
-git pull https://github.com/anthill-services/anthill.git 0.1
+git clone https://github.com/anthill-services/anthill.git 0.1
 cd /opt/example/dev/0.1
 git submodule init
 git submodule update
