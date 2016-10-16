@@ -16,7 +16,7 @@ Puppet can handle all of these dependencies for you. Is you don't know what Pupp
 For mode detailed steps (if would be necessary) please see [this article](https://www.digitalocean.com/community/tutorials/how-to-install-puppet-4-in-a-master-agent-setup-on-ubuntu-14-04).
 
 ## 1. Install Debian
-Setup Debian 8 operating system on the target machine with SSH server running. Currently, Puppet configuration supports only Debian 8.
+Setup Debian 8 operating system on the target machine with SSH server running. Currently, Puppet configuration supports only Debian 8. This tutorial assumes that you have apt updated and working with root privilages.
 ## 2. (Optional) SSH keys
 Upload your public SSH key to target machine so login would go faster: 
 ```
@@ -26,8 +26,8 @@ If you haven't generated your keys yet, do `ssh-keygen`.
 ## 3. Add puppet `deb` package to the apt
 ```
 cd ~ && wget https://apt.puppetlabs.com/puppetlabs-release-pc1-jessie.deb
-sudo dpkg -i puppetlabs-release-pc1-jessie.deb
-sudo apt-get update
+dpkg -i puppetlabs-release-pc1-jessie.deb
+apt-get update
 ```
 ## 4. Install puppet
 Puppet is primarily made of two components: `Puppet Server` and `Puppet Agent`. Puppet Server is used to hold configurations (like database, nginx). Puppet Agent actually applies these configurations (like installs database or nginx using Puppet Server configuration).
@@ -38,12 +38,12 @@ Even more minimal installation is to have a Puppet Agent only. In that case conf
  
 This will install both puppet Server and Agent:
 ```
-sudo apt-get -y install puppetserver
+apt-get -y install puppetserver
 ```
 By default, Puppet Server is configured to use 2 GB of RAM. You should customize this setting based on how much free memory your master server has.
 First, edit the `/etc/default/puppetserver` file:
 ```
-sudo nano /etc/default/puppetserver
+nano /etc/default/puppetserver
 ```
 Then find the JAVA_ARGS line, and use the -Xms and -Xmx parameters to set the memory allocation. For example, if you want to use 3 GB of memory, the line should look like this:
 ```
@@ -51,20 +51,20 @@ JAVA_ARGS="-Xms3g -Xmx3g"
 ```
 ## 5. Configure the Puppet Server
 ```
-sudo /etc/init.d/puppetserver start
+/etc/init.d/puppetserver start
 ```
 Then make sure it's running using this:
 ```
-sudo /etc/init.d/puppetserver status
+/etc/init.d/puppetserver status
 ```
 If it's running, run this to make sure puppet starts when the systems boots:
 ```
-sudo /opt/puppetlabs/bin/puppet resource service puppetserver ensure=running enable=true
+/opt/puppetlabs/bin/puppet resource service puppetserver ensure=running enable=true
 ```
 ## 6. Configure the Puppet Agent
 Puppet Agent need to know where puppet Server is located, and what environment to work on.
 ```
-sudo nano /etc/puppetlabs/puppet/puppet.conf
+nano /etc/puppetlabs/puppet/puppet.conf
 ```
 These options are required:
 ```
