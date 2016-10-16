@@ -185,5 +185,6 @@ This will take a while (around 20 minutes), and if everything goes fine, you wil
 * redis installed and configured
 * supervisor installed and configured
 * each service is registered in supervisor as a program that can be turned on or off
+
 ## 14. Final configuration
 TO DO
