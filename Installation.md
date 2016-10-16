@@ -1,5 +1,3 @@
-# Installation
-
 Along with actual services, a few components are required. Configuring them might be quite challenging, so using Puppet in recommended:
 
 1. **Nginx** as a reverse proxy and a load balancer
