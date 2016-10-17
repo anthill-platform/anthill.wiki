@@ -128,7 +128,7 @@ This will clone puppet modules required to run services into `/etc/puppetlabs/co
 ## 11. Configure the dev environment
 Now you have the modules, but Pupped doesn't know how to use them. [Roles / Profiles](https://puppet.com/presentations/designing-puppet-rolesprofiles-pattern) pattern is a modern way to separate puppet modules from configurating them.
 
-Create a module called `role` using [this template archive](https://github.com/anthill-services/anthill/files/532180/environments.zip). Decompress it into folder `/etc/puppetlabs/code` so it would have such structure:
+Create a module called `role` using [this template archive](https://github.com/anthill-services/anthill/files/534926/environments.zip). Decompress it into folder `/etc/puppetlabs/code` so it would have such structure:
 ```
 /etc/puppetlabs/code/environments/dev/modules/role
     /files
