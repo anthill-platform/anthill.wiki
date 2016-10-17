@@ -87,7 +87,7 @@ In a minimal configuration withoun DNS management, all internal domain names sim
 127.0.0.1       config-dev.<domain>.internal
 127.0.0.1       discovery-dev.<domain>.internal
 127.0.0.1       dlc-dev.<domain>.internal
-127.0.0.1       environment-dev.<domain>.internal
+127.0.0.1       environment.<domain>.internal
 127.0.0.1       event-dev.<domain>.internal
 127.0.0.1       leaderboard-dev.<domain>.internal
 127.0.0.1       message-dev.<domain>.internal
@@ -208,7 +208,7 @@ set_discovery login internal=http://login-dev.<domain>.internal external=http://
 set_discovery admin internal=http://admin-dev.<domain>.internal external=http://admin-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
 set_discovery social internal=http://social-dev.<domain>.internal external=http://social-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
 set_discovery profile internal=http://profile-dev.<domain>.internal external=http://profile-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
-set_discovery environment internal=http://environment-dev.<domain>.internal external=http://environment-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery environment internal=http://environment.<domain>.internal external=http://environment.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
 set_discovery game internal=http://game-dev.<domain>.internal external=http://game-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
 set_discovery game-ctl internal=http://game-ctl-dev.<domain>.internal broker=amqp://anthill:anthill@127.0.0.1:5672/dev
 set_discovery event internal=http://event-dev.<domain>.internal external=http://event-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
