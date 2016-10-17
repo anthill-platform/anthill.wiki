@@ -187,4 +187,43 @@ This will take a while (around 20 minutes), and if everything goes fine, you wil
 * each service is registered in supervisor as a program that can be turned on or off
 
 ## 14. Final configuration
-TO DO
+At the this point only few configurations left. Everything should be up and running, except services don't know where each other of them are located. There's is a tool inside `admin` service called `terminal` to do that:
+```
+cd /opt/anthill/dev/0.1/admin
+```
+Terminal tool is a python script, and enter to the virtualenv is requred to run it:
+```
+source /opt/venv/dev/bin/activate
+```
+Basically, we need set up `internal`, `external` and `broker` locations of each service, so the command in the `terminal` tool would go like this:
+```
+set_discovery <serviceid> internal=http://<serviceid>-dev.<internal domain> external=http://<serviceid>-dev.<external domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+```
+This tool can execute few commands in a row from a file (what we want to do), so let do that first. Edit the file called `setup.txt`:
+```
+set_discovery discovery internal=http://discovery-dev.<domain>.internal external=http://discovery-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery login internal=http://login-dev.<domain>.internal external=http://login-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery admin internal=http://admin-dev.<domain>.internal external=http://admin-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery social internal=http://social-dev.<domain>.internal external=http://social-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery profile internal=http://profile-dev.<domain>.internal external=http://profile-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery environment internal=http://environment-dev.<domain>.internal external=http://environment-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery game internal=http://game-dev.<domain>.internal external=http://game-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery game-ctl internal=http://game-ctl-dev.<domain>.internal broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery event internal=http://event-dev.<domain>.internal external=http://event-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery leaderboard internal=http://leaderboard-dev.<domain>.internal external=http://leaderboard-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery config internal=http://config-dev.<domain>.internal external=http://config-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery dlc internal=http://dlc-dev.<domain>.internal external=http://dlc-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery store internal=http://store-dev.<domain>.internal external=http://store-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery promo internal=http://promo-dev.<domain>.internal external=http://promo-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+```
+Replace `<domain>` with your domain name. These commands will set locations of such services like `discovery` itself, `login`, `admin`, `environment` and others.
+
+Then run this command to apply the file above:
+```
+./terminal.sh --file="setup.txt" --discovery_service=http://discovery-dev.<domain>.internal
+```
+So you basically telling "run this file, and discovery service is located here just in case". If the file cannot be run, give it execute rights (`chmod +x terminal.sh`)
+## 15. Done
+* Reboot the system. From that point you should have a fully configured service running on one machine.
+* Open `http://admin-dev.<external domain>/` in your browser.
+* Login using username `root` and password `anthill`.
