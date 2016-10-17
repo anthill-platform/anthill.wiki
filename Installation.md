@@ -138,6 +138,8 @@ Create a module called `role` using [this template archive](https://github.com/a
     /metadata.json
 ```
 Then, pretty much all configuration is done in file `role/manifests/init.pp`. Please change the configurations as you want. For example, you might want to change domain names, directories and tune some services.
+
+**Please change default passwords** for services like MySQL, supervisor, RabbitMQ and others.
 ## 12. Generate keys
 Anthill services use asymmetric cryptography to authenticate users. To do so, an encrypted private/public key pair should be generated. 
 
