@@ -97,6 +97,7 @@ In a minimal configuration withoun DNS management, all internal domain names sim
 127.0.0.1       store-dev.<domain>.internal
 127.0.0.1       game-dev.<domain>.internal
 127.0.0.1       game-ctl-dev.<domain>.internal
+127.0.0.1       exec-dev.<domain>.internal
 ...
 127.0.0.1       <serviceid>-<environment>.<domain>.internal
 ```
@@ -217,6 +218,7 @@ set_discovery config internal=http://config-dev.<domain>.internal external=http:
 set_discovery dlc internal=http://dlc-dev.<domain>.internal external=http://dlc-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
 set_discovery store internal=http://store-dev.<domain>.internal external=http://store-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
 set_discovery promo internal=http://promo-dev.<domain>.internal external=http://promo-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
+set_discovery promo internal=http://exec-dev.<domain>.internal external=http://exec-dev.<domain> broker=amqp://anthill:anthill@127.0.0.1:5672/dev
 ```
 Replace `<domain>` with your domain name. These commands will set locations of such services like `discovery` itself, `login`, `admin`, `environment` and others.
 
