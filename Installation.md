@@ -40,15 +40,6 @@ This will install both puppet Server and Agent:
 ```
 apt-get -y install puppetserver
 ```
-By default, Puppet Server is configured to use 2 GB of RAM. You should customize this setting based on how much free memory your master server has.
-First, edit the `/etc/default/puppetserver` file:
-```
-nano /etc/default/puppetserver
-```
-Then find the JAVA_ARGS line, and use the -Xms and -Xmx parameters to set the memory allocation. For example, if you want to use 3 GB of memory, the line should look like this:
-```
-JAVA_ARGS="-Xms3g -Xmx3g"
-```
 ## 5. Configure the Puppet Server
 ```
 /etc/init.d/puppetserver start
@@ -102,19 +93,7 @@ In a minimal configuration withoun DNS management, all internal domain names sim
 127.0.0.1       <serviceid>-<environment>.<domain>.internal
 ```
 Just replace `<domain>` with your internal domain name (for example company name).
-## 9. Pull the source
-Simplest way would be to create folder `/opt/<company>/<environment>/<version>` and pull git sources there.
-For example,
-```
-mkdir /opt/example/dev/0.1
-cd /opt/example/dev
-git clone https://github.com/anthill-services/anthill.git 0.1
-cd /opt/example/dev/0.1
-git submodule init
-git submodule update
-```
-This will have services source installed onto your machine.
-## 10. Pull the puppet module onto Puppet Master node
+## 9. Pull the puppet module onto Puppet Master node
 Puppet server modules are stored in folder `/etc/puppetlabs/code` folder.
 You can place them in `/etc/puppetlabs/code/modules` folder you would lake to keep same puppet modules for all environments, or in `/etc/puppetlabs/code/environments/<environment>/modules` folder to have different anthill modules for different environment.
 Simplest way would be a first option:
@@ -126,7 +105,7 @@ git submodule init
 git submodule update
 ```
 This will clone puppet modules required to run services into `/etc/puppetlabs/code` folder (along with a bunch of external ones, like `mysql` or `redis`).
-## 11. Configure the dev environment
+## 10. Configure the dev environment
 Now you have the modules, but Pupped doesn't know how to use them. [Roles / Profiles](https://puppet.com/presentations/designing-puppet-rolesprofiles-pattern) pattern is a modern way to separate puppet modules from configurating them.
 
 Create a module called `role` using [this template archive](https://github.com/anthill-services/anthill/files/534926/environments.zip). Decompress it into folder `/etc/puppetlabs/code` so it would have such structure:
@@ -141,7 +120,7 @@ Create a module called `role` using [this template archive](https://github.com/a
 Then, pretty much all configuration is done in file `role/manifests/init.pp`. Please change the configurations as you want. For example, you might want to change domain names, directories and tune some services.
 
 **Please change default passwords** for services like MySQL, supervisor, RabbitMQ and others.
-## 12. Generate keys
+## 11. Generate keys
 Anthill services use asymmetric cryptography to authenticate users. To do so, an encrypted private/public key pair should be generated. 
 
 In order to achieve that, please generate two complex passwords: A (`private_key_passphrase`) and B (`application_keys_passphrase`).
@@ -167,7 +146,7 @@ openssl rsa -in anthill.pem -outform PEM -pubout -out anthill.pub
 Using the same password.
 
 Please see [this page](https://github.com/anthill-services/anthill/wiki/Generating-keys#its-all-about-security) for more information about how it works.
-## 13. Fire the Puppet
+## 12. Fire the Puppet
 To install actual software, run the following command
 ```
 /opt/puppetlabs/puppet/bin/puppet agent --test
@@ -189,7 +168,7 @@ This will take a while (around 20 minutes), and if everything goes fine, you wil
 * supervisor installed and configured
 * each service is registered in supervisor as a program that can be turned on or off
 
-## 14. Final configuration
+## 13. Final configuration
 At the this point only few configurations left. Everything should be up and running, except services don't know where each other of them are located. There's is a tool inside `admin` service called `terminal` to do that:
 ```
 cd /opt/anthill/dev/0.1/admin
@@ -227,7 +206,7 @@ Then run this command to apply the file above:
 ./terminal.sh --file="setup.txt" --discovery_service=http://discovery-dev.<domain>.internal
 ```
 So you basically telling "run this file, and discovery service is located here just in case". If the file cannot be run, give it execute rights (`chmod +x terminal.sh`)
-## 15. Done
+## 14. Done
 * Reboot the system. From that point you should have a fully configured service running on one machine.
 * Open `http://admin-dev.<external domain>/` in your browser.
 * Login using username `root` and password `anthill`.
